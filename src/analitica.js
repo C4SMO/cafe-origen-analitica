@@ -355,6 +355,105 @@ function clientesRecurrentesMap(ventas) {
     return recurrentes;
 }
 
+function comboRegalo(catalogo, valor) {
+
+    for (let i = 0; i < catalogo.length; i++) {
+        for (let j = i + 1; j < catalogo.length; j++) {
+
+            if (
+                catalogo[i].producto !== catalogo[j].producto &&
+                catalogo[i].precio + catalogo[j].precio === valor
+            ) {
+                return [catalogo[i], catalogo[j]];
+            }
+        }
+    }
+
+    return null;
+}
+
+function comboRegaloMap(catalogo, valor) {
+    const vistos = new Map();
+
+    for (const producto of catalogo) {
+
+        const complemento = valor - producto.precio;
+
+        if (vistos.has(complemento)) {
+            const anterior = vistos.get(complemento);
+
+            if (anterior.producto !== producto.producto) {
+                return [anterior, producto];
+            }
+        }
+
+        vistos.set(producto.precio, producto);
+    }
+
+    return null;
+}
+
+function productoEstrellaPorCiudad(ventas) {
+    const ciudades = new Map();
+
+    // Contar frecuencias por ciudad
+    for (const venta of ventas) {
+
+        const nombre = venta.ciudad.trim().toLowerCase();
+
+        const ciudad =
+            nombre.charAt(0).toUpperCase() + nombre.slice(1);
+
+        if (!ciudades.has(ciudad)) {
+            ciudades.set(ciudad, new Map());
+        }
+
+        const productos = ciudades.get(ciudad);
+
+        const frecuencia = productos.get(venta.producto) ?? 0;
+
+        productos.set(venta.producto, frecuencia + 1);
+    }
+
+    const resultado = {};
+
+    // Identificar el producto más frecuente
+    for (const [ciudad, productos] of ciudades) {
+
+        let estrella = null;
+        let maximo = 0;
+
+        for (const [producto, frecuencia] of productos) {
+
+            if (frecuencia > maximo) {
+                estrella = producto;
+                maximo = frecuencia;
+            }
+        }
+
+        resultado[ciudad] = {
+            producto: estrella,
+            frecuencia: maximo
+        };
+    }
+
+    return resultado;
+}
+
+function primerClienteUnico(ventas) {
+
+    const compras = comprasPorCliente(ventas);
+
+    for (const venta of ventas) {
+
+        if (compras.get(venta.cliente) === 1) {
+            return venta.cliente;
+        }
+    }
+
+    return null;
+}
+
 module.exports = {
     valorVenta,
     totalVendido,
@@ -378,5 +477,9 @@ module.exports = {
     totalCiudadUnaPasada,
     clientesRecurrentesSet,
     comprasPorCliente,
-    clientesRecurrentesMap
+    clientesRecurrentesMap,
+    comboRegalo,
+    comboRegaloMap,
+    productoEstrellaPorCiudad,
+    primerClienteUnico
 };

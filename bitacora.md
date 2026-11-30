@@ -822,3 +822,115 @@ Al almacenar los resultados de búsquedas anteriores, se elimina la necesidad de
 La optimización reduce el costo computacional del reporte y mejora su escalabilidad.
 
 `node src/medirMemoria.js`
+
+## MiniReto 10: Complementos y conteo de frecuencias
+
+### Objetivo
+
+Resolver problemas comerciales mediante estructuras clave-valor, evitando comparaciones repetitivas y utilizando algoritmos de complejidad temporal lineal esperada.
+
+### 1. Entender
+
+Se identificaron tres problemas:
+
+- Encontrar dos productos distintos cuyos precios sumen un valor determinado.
+- Identificar el producto que aparece con mayor frecuencia en cada ciudad.
+- Encontrar el primer cliente que aparece una sola vez en el historial.
+
+### 2. Ejemplos y casos borde
+
+| Entrada | Resultado esperado |
+|---|---|
+| Tarjeta de 87000 | Huila 500 g y Sierra 500 g |
+| Tarjeta de 61000 | Nariño 250 g y taza de cerámica |
+| Tarjeta de 10000 | null |
+| Catálogo vacío | null |
+| Catálogo con un solo producto | null |
+| Ventas vacías | Agrupación vacía |
+| Historial sin clientes únicos | null |
+| Empate de productos | Primer producto registrado |
+
+### 3. Fuerza bruta
+
+La función comboRegalo compara pares de productos mediante ciclos anidados.
+
+En el peor caso realiza n(n-1)/2 comparaciones, por lo que su complejidad temporal es O(n²).
+
+No necesita estructuras adicionales de tamaño proporcional a la entrada.
+
+### 4. Optimización mediante complementos
+
+Para cada producto se calcula:
+
+Complemento = valor objetivo - precio actual.
+
+Se utiliza un Map para consultar si el complemento apareció anteriormente.
+
+El producto actual se almacena después de realizar la búsqueda, evitando combinarlo consigo mismo.
+
+### Traza manual: tarjeta de 87000
+
+| Iteración | Producto | Precio | Complemento | ¿Existe? | Acción |
+|---|---|---:|---:|---|---|
+| 1 | Nariño 250 g | 26000 | 61000 | No | Guardar 26000 |
+| 2 | Huila 500 g | 42000 | 45000 | No | Guardar 42000 |
+| 3 | Sierra 500 g | 45000 | 42000 | Sí | Retornar combinación |
+
+Resultado: 42000 + 45000 = 87000 COP.
+
+### 5. Implementación
+
+Se implementaron cuatro funciones:
+
+- comboRegalo: búsqueda mediante fuerza bruta.
+- comboRegaloMap: búsqueda mediante complementos.
+- productoEstrellaPorCiudad: agrupación mediante mapas de frecuencias.
+- primerClienteUnico: conteo de frecuencias y búsqueda en orden de aparición.
+
+Se reutilizó comprasPorCliente, desarrollada durante el MiniReto 9.
+
+### 6. Pruebas
+
+Se creó verificarComplementos.js para comprobar:
+
+- Existencia de combinaciones para 87000 y 61000.
+- Ausencia de combinación para 10000.
+- Imposibilidad de combinar un producto consigo mismo.
+- Combinación de productos distintos con igual precio.
+- Agrupación correcta de productos por ciudad.
+- Identificación del primer cliente único.
+- Comportamiento ante arreglos vacíos.
+- Rendimiento con 100000 ventas.
+
+Comando: `node src/verificarComplementos.js`.
+
+Resultados de ejecución local: pendientes de registrar.
+
+### Clasificación de complejidad
+
+| Función | Tiempo | Espacio |
+|---|---|---|
+| comboRegalo | O(n²) | O(1) |
+| comboRegaloMap | O(n) esperado | O(n) |
+| productoEstrellaPorCiudad | O(n) esperado | O(g), peor caso O(n) |
+| primerClienteUnico | O(n) esperado | O(u), peor caso O(n) |
+
+Donde g representa las combinaciones distintas de ciudad y producto, y u representa los clientes distintos.
+
+### Decisiones técnicas
+
+- Se conserva la versión de fuerza bruta como referencia.
+- Se prefiere comboRegaloMap para la versión de producción.
+- Se considera que el catálogo contiene productos únicos.
+- Se normalizan los nombres de las ciudades.
+- Los empates se resuelven conservando la primera aparición.
+- Se contabilizan apariciones de productos, no unidades vendidas.
+- Se contabilizan registros por cliente para conservar el criterio de los retos anteriores.
+- Se retorna null cuando no existe una solución.
+- No se modifican los arreglos originales.
+
+### Conclusión
+
+El almacenamiento de información mediante Map permite sustituir búsquedas repetitivas por consultas eficientes.
+
+Los patrones de complementos y conteo de frecuencias permiten resolver los nuevos problemas comerciales con complejidad temporal lineal esperada, a cambio de utilizar memoria adicional.

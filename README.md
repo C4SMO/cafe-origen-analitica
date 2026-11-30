@@ -253,3 +253,21 @@ Estado: v1.0 en desarrollo.
 `node src/medirMemoria.js`
 
 La prueba utiliza 10000 ventas generadas y verifica la equivalencia de los resultados, los recorridos, la creación de arreglos y la integridad de los datos originales.
+
+## MiniReto 10 — Complementos y frecuencias
+
+Se incorporaron nuevos análisis comerciales mediante estructuras Map:
+
+- Combinaciones de productos para tarjetas regalo.
+- Identificación del producto estrella de cada ciudad.
+- Identificación del primer cliente con una única compra registrada.
+
+Las versiones optimizadas presentan complejidad temporal O(n) esperada.
+
+### Ejecutar las pruebas
+
+`node src/verificarComplementos.js`
+
+### Nuevo módulo
+
+`src/catalogo.js`: catálogo comercial de ocho productos con sus respectivos precios.
