@@ -1104,3 +1104,115 @@ La ventana deslizante permite reutilizar resultados anteriores y evitar sumas re
 La técnica de dos punteros aprovecha el orden de los datos para descartar combinaciones sin evaluar todos los pares posibles.
 
 Ambas estrategias permiten construir algoritmos más eficientes y escalables.
+
+## MiniReto 12: Integración y lanzamiento v1.0
+
+### Objetivo
+
+Integrar los algoritmos optimizados, comprobar el rendimiento del producto final y consolidar su documentación técnica.
+
+### Implementación
+
+Se actualizó reporte.js para integrar los indicadores originales y los nuevos análisis comerciales.
+
+Se incorporó process.argv para seleccionar el volumen de datos desde la terminal.
+
+Se creó compararVersiones.js para recuperar el reporte histórico v0.1 desde Git y compararlo con la versión actual utilizando los mismos conjuntos de datos.
+
+### Resumen de los doce MiniRetos
+
+| Reto | Trabajo desarrollado | Estrategia aplicada |
+|---|---|---|
+| 1 | Modelado y exploración de ventas | Arreglos, objetos y análisis de datos |
+| 2 | Indicadores básicos | Contador, acumulador y máximo |
+| 3 | Agrupaciones y rankings | Map, filter, reduce y sort |
+| 4 | Reporte inicial v0.1 | Modularización y depuración |
+| 5 | Generador y conteo de operaciones | Instrumentación y análisis Big O |
+| 6 | Diagnóstico de clientes recurrentes | Fuerza bruta y ciclos anidados |
+| 7 | Análisis espacial | Recorrido único y reducción de arreglos |
+| 8 | Informe v0.2 | Medición, proyección y análisis de riesgos |
+| 9 | Optimización de clientes recurrentes | Set, Map y almacenamiento de frecuencias |
+| 10 | Nuevos análisis comerciales | Complementos y conteo de frecuencias |
+| 11 | Mejor semana y presupuestos | Ventana deslizante y dos punteros |
+| 12 | Entrega final v1.0 | Integración, pruebas y documentación |
+
+### Estrategias de optimización
+
+#### Clientes recurrentes
+
+Se sustituyeron las comparaciones repetitivas entre ventas por estructuras Set y Map.
+
+La nueva solución presenta crecimiento temporal lineal esperado.
+
+#### Consulta por ciudad
+
+Se reemplazaron los recorridos encadenados por una sola pasada cuando se consulta una ciudad específica, reduciendo la memoria auxiliar a O(1).
+
+#### Tarjetas regalo
+
+Se aplicó el patrón de complementos para evitar comparar todos los pares de productos.
+
+#### Conteo de frecuencias
+
+Se utilizaron mapas para almacenar las apariciones de clientes y productos, evitando búsquedas repetitivas.
+
+#### Mejor semana
+
+Se implementó una ventana deslizante que reutiliza las sumas anteriores.
+
+#### Presupuestos corporativos
+
+Se aplicó ordenamiento numérico y dos punteros para descartar combinaciones sin revisar todos los pares posibles.
+
+### Evidencia experimental
+
+| Función | Entrada | Resultado |
+|---|---:|---:|
+| Producto estrella | 100000 ventas | 22.632 ms |
+| Primer cliente único | 100000 ventas | 26.467 ms |
+| Ventana deslizante, k=7 | 100000 días | 0.2660 ms |
+| Ventana deslizante, k=1000 | 100000 días | 0.2161 ms |
+
+La ventana deslizante obtuvo mejoras experimentales de 4.43 y 263.90 veces respecto a la fuerza bruta en las pruebas realizadas.
+
+Las mediciones completas de las versiones v0.1 y v1.0 se incorporan automáticamente en RENDIMIENTO.md mediante compararVersiones.js.
+
+### Evolución del producto
+
+**v0.1:** construcción de las funcionalidades básicas del motor de analítica.
+
+**v0.2:** diagnóstico del rendimiento temporal y espacial e identificación de riesgos.
+
+**v1.0:** implementación de algoritmos optimizados e integración de los nuevos análisis comerciales.
+
+### Decisiones finales
+
+- Conservar los algoritmos originales para pruebas históricas.
+- Utilizar únicamente implementaciones eficientes en producción.
+- Evitar la modificación de los datos originales.
+- Separar las mediciones experimentales de las estimaciones teóricas.
+- Mantener una arquitectura modular.
+- Documentar las restricciones y los casos borde.
+
+### Verificación final
+
+- Ejecución del reporte con datos originales: pendiente de confirmar.
+- Ejecución con 10000 ventas: pendiente de confirmar.
+- Ejecución con 100000 ventas: pendiente de confirmar.
+- Comparación de rendimiento entre versiones: pendiente de confirmar.
+- Clon limpio del repositorio: pendiente de confirmar.
+- Publicación de la versión 1.0: pendiente de confirmar.
+
+### Reflexión final
+
+Durante el desarrollo se construyó un motor de analítica desde el modelado inicial de los datos hasta la implementación de estrategias avanzadas de resolución de problemas.
+
+El proyecto permitió identificar que un algoritmo funcional no necesariamente es eficiente. Mediante la instrumentación y el análisis de complejidad fue posible reconocer operaciones redundantes y proponer soluciones más adecuadas.
+
+El producto final integra los conocimientos de arreglos, objetos, ciclos, funciones, métodos de colección, estructuras clave-valor, complejidad algorítmica y control de versiones.
+
+### Cierre
+
+Café Origen Analítica v1.0.
+
+Desarrollo académico — Riwi.

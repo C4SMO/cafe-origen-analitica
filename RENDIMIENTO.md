@@ -246,3 +246,140 @@ la creación innecesaria de estructuras intermedias.
 
 Las proyecciones deben validarse en un entorno representativo antes
 de asumir compromisos de rendimiento en producción.
+
+<!-- INICIO INFORME V1.0 -->
+
+# Actualización de rendimiento v1.0
+
+## Metodología
+
+- Fecha: 2026-11-30T13:10:02.777Z
+- Node.js: v26.13.0
+- Sistema: linux x64
+- Procesador: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+- Commit histórico v0.1: 3053c58350cbf70d330116e1ea97e9641976d2ad
+- Tres ejecuciones por tamaño y mediana como resultado.
+- Ambas versiones reciben exactamente los mismos datos.
+- La generación de datos queda fuera de las mediciones comparativas.
+- El tiempo incluye el inicio de Node.js, la carga de datos, los cálculos y la salida capturada.
+- La memoria se clasifica mediante análisis del código.
+
+## Comparación v0.1 vs. v1.0
+
+| Ventas | v0.1 (ms) | v1.0 (ms) | Límite de 5 segundos |
+|---:|---:|---:|---|
+| 10000 | 65.726 | 77.628 | CUMPLE |
+| 100000 | 193.514 | 293.443 | CUMPLE |
+
+
+La versión v0.1 contiene menos funcionalidades que la v1.0.
+Por ello, los tiempos totales no representan una comparación
+de algoritmos con trabajo idéntico.
+
+La v0.1 todavía no incluía clientes recurrentes.
+La mejora de dicho algoritmo se mide por separado.
+
+## Optimización de clientes recurrentes
+
+| Ventas | Original (ms) | Set (ms) | Map (ms) |
+|---:|---:|---:|---:|
+| 10000 | 507.3777 | 0.7869 | 1.0798 |
+| 100000 | Omitido | 15.7877 | 10.7499 |
+
+
+Mejora con Set para 10000 ventas:
+644.78 veces.
+
+Mejora con Map para 10000 ventas:
+469.90 veces.
+
+Set con 100000 ventas: CUMPLE.
+
+Map con 100000 ventas: CUMPLE.
+
+Se omite la versión original con 100000 ventas por su costo.
+
+## Ampliación de la tabla de complejidades
+
+Esta tabla complementa la clasificación histórica de la v0.2.
+
+Variables:
+
+- n: número de ventas.
+- u: clientes distintos.
+- g: combinaciones distintas de ciudad y producto.
+- p: cantidad de productos.
+- d: cantidad de días.
+- k: tamaño de la ventana.
+
+Las funciones de ventas y ventanas se miden con 10000 elementos.
+Las funciones de catálogo se miden con los ocho productos originales.
+La ventana utilizada tiene tamaño siete.
+
+| Función | Qué hace | Tiempo | Espacio | Justificación | Tiempo medido (ms) |
+|---|---|---|---|---|---:|
+| clientesRecurrentesSet | Identifica clientes recurrentes | O(n) esperado | O(u) | Un recorrido y dos conjuntos | 0.953323 |
+| comprasPorCliente | Cuenta compras por cliente | O(n) esperado | O(u) | Un recorrido y un Map de frecuencias | 1.089286 |
+| clientesRecurrentesMap | Extrae clientes recurrentes | O(n) esperado | O(u) | Conteo y recorrido de frecuencias | 0.630269 |
+| comboRegalo | Busca dos precios por fuerza bruta | O(p²) | O(1) | Compara pares del catálogo | 0.000102 |
+| comboRegaloMap | Busca precios complementarios | O(p) esperado | O(p) | Un recorrido y un Map de precios | 0.000435 |
+| productoEstrellaPorCiudad | Encuentra el producto más frecuente | O(n) esperado | O(g) | Agrupación por ciudad y producto | 5.084489 |
+| primerClienteUnico | Encuentra el primer cliente único | O(n) esperado | O(u) | Conteo de frecuencias y segundo recorrido | 1.070981 |
+| mejorSemanaBruta | Calcula ventanas desde cero | O(d × k) | O(1) | Suma nuevamente cada bloque | 0.095783 |
+| mejorSemana | Busca el mejor período consecutivo | O(d) | O(1) | Reutiliza la suma anterior | 0.079332 |
+| parMasCercano | Busca dos productos según presupuesto | O(p log p) | O(p) | Ordenamiento y recorrido con dos punteros | 0.000445 |
+
+
+## Evidencia histórica de los MiniRetos 10 y 11
+
+Mediciones locales registradas el 30 de noviembre de 2026.
+
+| Función | Entrada | Tiempo |
+|---|---:|---:|
+| productoEstrellaPorCiudad | 100000 ventas | 22.632 ms |
+| primerClienteUnico | 100000 ventas | 26.467 ms |
+| mejorSemanaBruta, k=7 | 100000 días | 1.1774 ms |
+| mejorSemana, k=7 | 100000 días | 0.2660 ms |
+| mejorSemanaBruta, k=1000 | 100000 días | 57.0346 ms |
+| mejorSemana, k=1000 | 100000 días | 0.2161 ms |
+
+## Decisiones de producción
+
+- Clientes recurrentes: Set.
+- Frecuencias de clientes: Map.
+- Tarjetas regalo: búsqueda de complementos.
+- Producto estrella: mapas de frecuencias.
+- Primer cliente único: dos recorridos.
+- Mejor semana: ventana deslizante.
+- Presupuestos: ordenamiento y dos punteros.
+- Consulta individual por ciudad: recorrido único.
+
+Los algoritmos de fuerza bruta se conservan únicamente
+para pruebas, comparaciones y trazabilidad.
+
+El reporte final no utiliza clientesRecurrentes,
+comboRegalo ni mejorSemanaBruta.
+
+## Riesgos y limitaciones
+
+El reporte final tiene crecimiento lineal esperado respecto
+al volumen de ventas, considerando un catálogo fijo y
+una cantidad fija de ciudades.
+
+Los ordenamientos de productos dependen del tamaño del catálogo.
+
+Los resultados corresponden al entorno local y no garantizan
+idénticos tiempos en los servidores del marketplace.
+
+Los datos sintéticos permiten evaluar escalabilidad,
+pero no sustituyen datos reales de producción.
+
+## Conclusión
+
+La versión 1.0 elimina las comparaciones redundantes de los
+algoritmos utilizados por el reporte de producción.
+
+El cumplimiento del límite de cinco segundos se registra
+mediante las mediciones anteriores.
+
+<!-- FIN INFORME V1.0 -->

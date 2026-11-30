@@ -294,3 +294,338 @@ Se incorporaron nuevas estrategias de optimización para el análisis comercial.
 La mejor semana de septiembre corresponde a los días 24 al 30, con ingresos de 3670000 COP.
 
 Estado: v1.0 en desarrollo.
+
+# Café Origen — Motor de Analítica v1.0
+
+![Version](https://img.shields.io/badge/version-1.0-green)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+![Node.js](https://img.shields.io/badge/Node.js-LTS-green)
+![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
+
+## Descripción
+
+Café Origen Analítica es un motor de procesamiento de ventas desarrollado con JavaScript y Node.js para transformar registros comerciales en información útil para la toma de decisiones.
+
+El proyecto simula una solución desarrollada por Nodo Digital para una tostadora de café de especialidad de Medellín.
+
+Su arquitectura separa los datos, los algoritmos de negocio, las pruebas, las mediciones y la presentación de resultados.
+
+## Características
+
+- Indicadores generales de ventas.
+- Agrupaciones y rankings comerciales.
+- Normalización de ciudades.
+- Identificación de clientes recurrentes.
+- Conteo de frecuencias mediante Map.
+- Búsqueda de complementos para tarjetas regalo.
+- Selección de productos mediante dos punteros.
+- Análisis de períodos mediante ventana deslizante.
+- Generación de datos sintéticos.
+- Comparación de rendimiento entre versiones.
+
+## Requisitos
+
+- Node.js LTS.
+- Git.
+- Terminal.
+
+No requiere instalar dependencias externas.
+
+## Instalación
+
+```bash
+git clone https://github.com/C4SMO/cafe-origen-analitica.git
+cd cafe-origen-analitica
+```
+
+## Ejecución
+
+### Datos originales
+
+```bash
+node src/reporte.js
+```
+
+### Datos sintéticos
+
+```bash
+node src/reporte.js 10000
+node src/reporte.js 100000
+```
+
+El argumento representa la cantidad de registros que se desea generar.
+
+## Preguntas de negocio
+
+1. ¿Cuánto dinero se vendió?
+2. ¿Cuántas unidades se vendieron?
+3. ¿Cuál fue la venta de mayor valor?
+4. ¿Cuál es el ticket promedio?
+5. ¿Qué ciudad genera mayores ingresos?
+6. ¿Qué productos se venden más?
+7. ¿Cuáles son los tres productos con mayores ingresos?
+8. ¿Qué clientes son recurrentes?
+9. ¿Cuál es el producto estrella de cada ciudad?
+10. ¿Qué productos pueden combinarse para una tarjeta regalo?
+11. ¿Cuál es el primer cliente que compró una sola vez?
+12. ¿Cuál fue la mejor semana de ventas?
+13. ¿Qué combinación aprovecha mejor un presupuesto corporativo?
+
+## Arquitectura
+
+| Archivo | Responsabilidad |
+|---|---|
+| src/datos.js | Historial original de ventas |
+| src/catalogo.js | Catálogo comercial |
+| src/ventasDiarias.js | Totales diarios de septiembre |
+| src/analitica.js | Algoritmos de negocio |
+| src/generador.js | Generación de datos sintéticos |
+| src/reporte.js | Reporte comercial v1.0 |
+| src/explorar.js | Exploración de datos |
+| src/pruebas.js | Pruebas de indicadores |
+| src/verificar.js | Equivalencia de algoritmos |
+| src/depurar.js | Diagnóstico de errores |
+| src/medir.js | Conteo de operaciones |
+| src/medirRecurrentes.js | Diagnóstico de ciclos anidados |
+| src/medirMemoria.js | Comparación espacial |
+| src/generarRendimiento.js | Informe de rendimiento v0.2 |
+| src/optimizarRecurrentes.js | Comparación de Set y Map |
+| src/verificarComplementos.js | Pruebas de complementos y frecuencias |
+| src/verificarVentanas.js | Pruebas de ventanas y dos punteros |
+| src/compararVersiones.js | Comparación de rendimiento v0.1 y v1.0 |
+| RENDIMIENTO.md | Informe técnico de rendimiento |
+| bitacora.md | Trazabilidad del desarrollo |
+
+## Estrategias algorítmicas
+
+| Estrategia | Aplicación |
+|---|---|
+| Acumuladores | Indicadores de ingresos y unidades |
+| Contadores | Frecuencia de compras |
+| Set | Clientes recurrentes |
+| Map | Frecuencias y complementos |
+| Ventana deslizante | Mejor semana |
+| Dos punteros | Presupuestos corporativos |
+| Ordenamiento | Rankings comerciales |
+| Recorrido único | Reducción de memoria auxiliar |
+
+## Pruebas
+
+```bash
+node src/pruebas.js
+node src/verificar.js
+node src/depurar.js
+node src/optimizarRecurrentes.js
+node src/verificarComplementos.js
+node src/verificarVentanas.js
+```
+
+El módulo depurar.js reproduce intencionalmente errores para demostrar sus correcciones.
+
+## Rendimiento
+
+```bash
+node src/compararVersiones.js
+```
+
+El proyecto conserva los algoritmos originales para realizar comparaciones experimentales.
+
+El reporte de producción utiliza las versiones optimizadas y evita algoritmos cuadráticos respecto al volumen de ventas.
+
+Los resultados experimentales están disponibles en [RENDIMIENTO.md](RENDIMIENTO.md).
+
+## Consideraciones sobre los datos
+
+- Los registros originales se conservan sin modificaciones.
+- Los nombres de ciudades se normalizan.
+- Los indicadores monetarios excluyen las cantidades iguales a cero.
+- Los análisis de frecuencias contabilizan apariciones de registros.
+- Los clientes recurrentes se presentan mediante un conteo total y una muestra de identificadores.
+- Los resultados sintéticos cambian entre ejecuciones.
+- Los totales mensuales del MiniReto 11 son independientes de los doce registros originales.
+
+## Historial de versiones
+
+| Versión | Descripción |
+|---|---|
+| v0.1 | Construcción del motor de analítica |
+| v0.2 | Diagnóstico de complejidad y rendimiento |
+| v1.0 | Optimización, integración y lanzamiento |
+
+## Autor
+
+Santiago Manjarres Reyes
+
+Proyecto académico de desarrollo de software — Riwi.
+
+## Estado
+
+Versión 1.0 — Entrega final del motor de analítica.
+
+
+# Café Origen — Motor de Analítica v1.0
+
+![Version](https://img.shields.io/badge/version-1.0-green)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+![Node.js](https://img.shields.io/badge/Node.js-LTS-green)
+![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
+
+## Descripción
+
+Café Origen Analítica es un motor de procesamiento de ventas desarrollado con JavaScript y Node.js para transformar registros comerciales en información útil para la toma de decisiones.
+
+El proyecto simula una solución desarrollada por Nodo Digital para una tostadora de café de especialidad de Medellín.
+
+Su arquitectura separa los datos, los algoritmos de negocio, las pruebas, las mediciones y la presentación de resultados.
+
+## Características
+
+- Indicadores generales de ventas.
+- Agrupaciones y rankings comerciales.
+- Normalización de ciudades.
+- Identificación de clientes recurrentes.
+- Conteo de frecuencias mediante Map.
+- Búsqueda de complementos para tarjetas regalo.
+- Selección de productos mediante dos punteros.
+- Análisis de períodos mediante ventana deslizante.
+- Generación de datos sintéticos.
+- Comparación de rendimiento entre versiones.
+
+## Requisitos
+
+- Node.js LTS.
+- Git.
+- Terminal.
+
+No requiere instalar dependencias externas.
+
+## Instalación
+
+```bash
+git clone https://github.com/C4SMO/cafe-origen-analitica.git
+cd cafe-origen-analitica
+```
+
+## Ejecución
+
+### Datos originales
+
+```bash
+node src/reporte.js
+```
+
+### Datos sintéticos
+
+```bash
+node src/reporte.js 10000
+node src/reporte.js 100000
+```
+
+El argumento representa la cantidad de registros que se desea generar.
+
+## Preguntas de negocio
+
+1. ¿Cuánto dinero se vendió?
+2. ¿Cuántas unidades se vendieron?
+3. ¿Cuál fue la venta de mayor valor?
+4. ¿Cuál es el ticket promedio?
+5. ¿Qué ciudad genera mayores ingresos?
+6. ¿Qué productos se venden más?
+7. ¿Cuáles son los tres productos con mayores ingresos?
+8. ¿Qué clientes son recurrentes?
+9. ¿Cuál es el producto estrella de cada ciudad?
+10. ¿Qué productos pueden combinarse para una tarjeta regalo?
+11. ¿Cuál es el primer cliente que compró una sola vez?
+12. ¿Cuál fue la mejor semana de ventas?
+13. ¿Qué combinación aprovecha mejor un presupuesto corporativo?
+
+## Arquitectura
+
+| Archivo | Responsabilidad |
+|---|---|
+| src/datos.js | Historial original de ventas |
+| src/catalogo.js | Catálogo comercial |
+| src/ventasDiarias.js | Totales diarios de septiembre |
+| src/analitica.js | Algoritmos de negocio |
+| src/generador.js | Generación de datos sintéticos |
+| src/reporte.js | Reporte comercial v1.0 |
+| src/explorar.js | Exploración de datos |
+| src/pruebas.js | Pruebas de indicadores |
+| src/verificar.js | Equivalencia de algoritmos |
+| src/depurar.js | Diagnóstico de errores |
+| src/medir.js | Conteo de operaciones |
+| src/medirRecurrentes.js | Diagnóstico de ciclos anidados |
+| src/medirMemoria.js | Comparación espacial |
+| src/generarRendimiento.js | Informe de rendimiento v0.2 |
+| src/optimizarRecurrentes.js | Comparación de Set y Map |
+| src/verificarComplementos.js | Pruebas de complementos y frecuencias |
+| src/verificarVentanas.js | Pruebas de ventanas y dos punteros |
+| src/compararVersiones.js | Comparación de rendimiento v0.1 y v1.0 |
+| RENDIMIENTO.md | Informe técnico de rendimiento |
+| bitacora.md | Trazabilidad del desarrollo |
+
+## Estrategias algorítmicas
+
+| Estrategia | Aplicación |
+|---|---|
+| Acumuladores | Indicadores de ingresos y unidades |
+| Contadores | Frecuencia de compras |
+| Set | Clientes recurrentes |
+| Map | Frecuencias y complementos |
+| Ventana deslizante | Mejor semana |
+| Dos punteros | Presupuestos corporativos |
+| Ordenamiento | Rankings comerciales |
+| Recorrido único | Reducción de memoria auxiliar |
+
+## Pruebas
+
+```bash
+node src/pruebas.js
+node src/verificar.js
+node src/depurar.js
+node src/optimizarRecurrentes.js
+node src/verificarComplementos.js
+node src/verificarVentanas.js
+```
+
+El módulo depurar.js reproduce intencionalmente errores para demostrar sus correcciones.
+
+## Rendimiento
+
+```bash
+node src/compararVersiones.js
+```
+
+El proyecto conserva los algoritmos originales para realizar comparaciones experimentales.
+
+El reporte de producción utiliza las versiones optimizadas y evita algoritmos cuadráticos respecto al volumen de ventas.
+
+Los resultados experimentales están disponibles en [RENDIMIENTO.md](RENDIMIENTO.md).
+
+## Consideraciones sobre los datos
+
+- Los registros originales se conservan sin modificaciones.
+- Los nombres de ciudades se normalizan.
+- Los indicadores monetarios excluyen las cantidades iguales a cero.
+- Los análisis de frecuencias contabilizan apariciones de registros.
+- Los clientes recurrentes se presentan mediante un conteo total y una muestra de identificadores.
+- Los resultados sintéticos cambian entre ejecuciones.
+- Los totales mensuales del MiniReto 11 son independientes de los doce registros originales.
+
+## Historial de versiones
+
+| Versión | Descripción |
+|---|---|
+| v0.1 | Construcción del motor de analítica |
+| v0.2 | Diagnóstico de complejidad y rendimiento |
+| v1.0 | Optimización, integración y lanzamiento |
+
+## Autor
+
+Santiago Manjarres Reyes
+
+Proyecto académico de desarrollo de software — Riwi.
+
+## Estado
+
+Versión 1.0 — Entrega final del motor de analítica.
