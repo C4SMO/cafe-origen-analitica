@@ -271,3 +271,26 @@ Las versiones optimizadas presentan complejidad temporal O(n) esperada.
 ### Nuevo módulo
 
 `src/catalogo.js`: catálogo comercial de ocho productos con sus respectivos precios.
+
+## MiniReto 11 — Ventana deslizante y dos punteros
+
+Se incorporaron nuevas estrategias de optimización para el análisis comercial.
+
+### Nuevas funciones
+
+- `mejorSemanaBruta()`: cálculo de ventanas mediante fuerza bruta.
+- `mejorSemana()`: cálculo optimizado mediante ventana deslizante.
+- `parMasCercano()`: selección de dos productos según un presupuesto.
+
+### Nuevos módulos
+
+- `src/ventasDiarias.js`: historial de ventas diarias de septiembre.
+- `src/verificarVentanas.js`: pruebas funcionales y mediciones de rendimiento.
+
+### Ejecutar las pruebas
+
+`node src/verificarVentanas.js`
+
+La mejor semana de septiembre corresponde a los días 24 al 30, con ingresos de 3670000 COP.
+
+Estado: v1.0 en desarrollo.

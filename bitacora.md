@@ -934,3 +934,173 @@ Donde g representa las combinaciones distintas de ciudad y producto, y u represe
 El almacenamiento de información mediante Map permite sustituir búsquedas repetitivas por consultas eficientes.
 
 Los patrones de complementos y conteo de frecuencias permiten resolver los nuevos problemas comerciales con complejidad temporal lineal esperada, a cambio de utilizar memoria adicional.
+
+
+## MiniReto 11: Ventana deslizante y dos punteros
+
+### Objetivo
+
+Aplicar estrategias de resolución de problemas para reducir operaciones repetitivas en el análisis de ventas consecutivas y la selección de productos según un presupuesto.
+
+### 1. Entender
+
+Problema 1:
+
+- Entrada: arreglo de ventas diarias y tamaño de ventana k.
+- Salida: total máximo de ventas consecutivas y día de inicio.
+- Restricción: la ventana debe contener exactamente k días.
+
+Problema 2:
+
+- Entrada: catálogo de productos y presupuesto.
+- Salida: dos productos cuya suma sea la mayor posible sin superar el presupuesto.
+- Restricción: seleccionar dos productos distintos.
+
+### 2. Ejemplos y casos borde
+
+| Entrada | Resultado esperado |
+|---|---|
+| Septiembre, k = 7 | Total 3670, inicio día 24 |
+| Arreglo vacío | null |
+| k mayor que la entrada | null |
+| k igual a cero | null |
+| Empate entre ventanas | Primera ventana |
+| Presupuesto 100000 | Total 97000 |
+| Presupuesto 140000 | Total 140000 |
+| Presupuesto 40000 | null |
+| Catálogo con menos de dos productos | null |
+
+### 3. Fuerza bruta
+
+La función mejorSemanaBruta calcula independientemente la suma de cada ventana.
+
+Cantidad de sumas:
+
+(n - k + 1) × k
+
+Su complejidad temporal es O(n × k) y su espacio adicional es O(1).
+
+Cuando k es constante, el crecimiento es lineal respecto a n. Cuando k crece proporcionalmente a n, el peor caso puede ser cuadrático.
+
+### 4. Optimización mediante ventana deslizante
+
+Se calcula la suma de la primera ventana y posteriormente se resta el elemento que sale y se suma el elemento que entra.
+
+Esto evita recalcular los elementos compartidos entre ventanas consecutivas.
+
+Cantidad de operaciones aritméticas:
+
+k + 2(n - k)
+
+Al simplificar la expresión se obtiene una complejidad temporal O(n).
+
+La memoria adicional permanece constante: O(1).
+
+### Traza de las tres primeras ventanas
+
+```text
+Día:       01  02  03  04  05  06  07  08  09
+Ventas:   320 410 280 390 510 620 700 300 290
+
+Ventana 1 [320 410 280 390 510 620 700]
+Ventana 2     [410 280 390 510 620 700 300]
+Ventana 3         [280 390 510 620 700 300 290]
+```
+
+| Ventana | Días | Sale | Entra | Total |
+|---|---|---:|---:|---:|
+| 1 | 1-7 | — | — | 3230 |
+| 2 | 2-8 | 320 | 300 | 3210 |
+| 3 | 3-9 | 410 | 290 | 3090 |
+
+Todos los valores están expresados en miles de pesos.
+
+### Resultado de septiembre
+
+La mejor semana comienza el día 24 y termina el día 30.
+
+440 + 500 + 590 + 650 + 720 + 400 + 370 = 3670.
+
+Total: 3670000 COP.
+
+### 5. Estrategia de dos punteros
+
+Se crea una copia del catálogo y se ordena numéricamente por precio.
+
+Se inicializa un puntero izquierdo en el primer producto y uno derecho en el último.
+
+- Si la suma supera el presupuesto, se mueve el puntero derecho hacia la izquierda para reducir el precio.
+- Si la suma es válida, se almacena cuando mejora el resultado anterior y se mueve el puntero izquierdo hacia la derecha.
+- Si la suma coincide exactamente con el presupuesto, se retorna inmediatamente el resultado.
+- Si los punteros se encuentran sin haber identificado una combinación válida, se retorna null.
+
+### Traza de punteros: presupuesto 100000 COP
+
+Catálogo ordenado:
+
+18000, 26000, 35000, 42000, 45000, 79000, 95000, 120000.
+
+| Paso | Izquierdo | Derecho | Suma | Acción | Mejor suma |
+|---:|---:|---:|---:|---|---:|
+| 1 | 18000 | 120000 | 138000 | Reducir derecho | — |
+| 2 | 18000 | 95000 | 113000 | Reducir derecho | — |
+| 3 | 18000 | 79000 | 97000 | Guardar y avanzar izquierdo | 97000 |
+| 4 | 26000 | 79000 | 105000 | Reducir derecho | 97000 |
+| 5 | 26000 | 45000 | 71000 | Avanzar izquierdo | 97000 |
+| 6 | 35000 | 45000 | 80000 | Avanzar izquierdo | 97000 |
+| 7 | 42000 | 45000 | 87000 | Avanzar izquierdo | 97000 |
+
+Resultado: filtros de papel x100 y Origen Huila 1 kg.
+
+Total: 97000 COP.
+
+Saldo: 3000 COP.
+
+### 6. Implementación y pruebas
+
+Se implementaron las funciones:
+
+- mejorSemanaBruta
+- mejorSemana
+- parMasCercano
+
+Se creó verificarVentanas.js para verificar la equivalencia entre algoritmos, medir sus tiempos y comprobar los casos borde.
+
+Se utilizan tres mediciones y se selecciona la mediana.
+
+Las pruebas incluyen ventanas de 7 y 1000 días sobre un conjunto de 100000 valores aleatorios.
+
+Resultados de las mediciones locales: pendientes de registrar mediante la tabla generada por la terminal.
+
+### Complejidad algorítmica
+
+| Función | Tiempo | Espacio |
+|---|---|---|
+| mejorSemanaBruta | O(n × k) | O(1) |
+| mejorSemana | O(n) | O(1) |
+| parMasCercano | O(n log n) | O(n) |
+
+En parMasCercano, el ordenamiento tiene costo O(n log n), bajo el modelo habitual de ordenamiento por comparación, mientras que el recorrido mediante dos punteros es O(n).
+
+Al combinar ambas operaciones domina el ordenamiento.
+
+Si el catálogo estuviera previamente ordenado, la búsqueda mediante dos punteros podría realizarse en O(n).
+
+### Decisiones técnicas
+
+- Se conserva el algoritmo de fuerza bruta como referencia.
+- Se selecciona la ventana deslizante para producción.
+- Se mantiene el primer resultado encontrado en caso de empate.
+- Se retorna null cuando la entrada no permite obtener una solución.
+- Los días se presentan comenzando desde 1.
+- Se conserva el catálogo original mediante una copia.
+- Se supone que el catálogo contiene productos únicos.
+- Los valores diarios se mantienen en miles de pesos y se convierten a pesos al presentar el resultado.
+
+### Conclusión
+
+La ventana deslizante permite reutilizar resultados anteriores y evitar sumas repetitivas.
+
+La técnica de dos punteros aprovecha el orden de los datos para descartar combinaciones sin evaluar todos los pares posibles.
+
+Ambas estrategias permiten construir algoritmos más eficientes y escalables.
